@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jayson Balacuit — Executive Virtual Assistant</title>
+<meta name="description" content="Jayson Balacuit — Executive Virtual Assistant with an IT background. Executive support, project coordination, and technology-driven administrative solutions.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#111111;
+    --black-soft:#1a1712;
+    --red:#B22222;
+    --red-deep:#7d1717;
+    --gold:#D4AF37;
+    --gold-soft:#e8cd7a;
+    --cream:#FAF6EE;
+    --white:#FFFFFF;
+    --ink:#2b2620;
+    --line: rgba(212,175,55,0.35);
+    --shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+    letter-spacing:0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--gold);color:var(--black);}
+
+  /* ---------- signature seal + divider motifs ---------- */
+  .seal-divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto 20px;
+    width:fit-content;
+  }
+  .seal-divider .bar{
+    width:64px;height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .seal-divider .bar.right{
+    background:linear-gradient(90deg, var(--gold), transparent);
+  }
+  .seal-divider .dot{
+    width:6px;height:6px;
+    transform:rotate(45deg);
+    background:var(--gold);
+  }
+  .eyebrow{
+    font-family:'Poppins',sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--red);
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:clamp(28px,4vw,42px);
+    font-weight:700;
+    text-align:center;
+    color:var(--black);
+    margin-bottom:8px;
+  }
+  .section-sub{
+    text-align:center;
+    max-width:620px;
+    margin:0 auto 56px;
+    color:#5b5348;
+    font-size:15.5px;
+    line-height:1.7;
+  }
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ================= NAV ================= */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:1000;
+    background:rgba(17,17,17,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,175,55,0.18);
+    transition:background .3s ease;
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:0 32px;
+    height:78px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand-mark{
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand-mark img{width:40px;height:40px;}
+  .brand-mark .name{
+    font-family:'Poppins',sans-serif;
+    color:var(--white);
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.02em;
+    line-height:1.2;
+  }
+  .brand-mark .name span{
+    display:block;
+    font-family:'Montserrat',sans-serif;
+    font-weight:500;
+    font-size:10px;
+    letter-spacing:0.24em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex;align-items:center;gap:38px;
+  }
+  .nav-links a{
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:rgba(255,255,255,0.78);
+    letter-spacing:0.03em;
+    position:relative;
+    padding:6px 0;
+  }
+  .nav-links a:hover{color:var(--gold-soft);}
+  .nav-cta{
+    font-family:'Poppins',sans-serif;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    color:var(--black)!important;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+    padding:11px 22px;
+    border-radius:2px;
+  }
+  .nav-toggle{display:none;}
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(1100px 600px at 82% -10%, rgba(178,34,34,0.22), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(212,175,55,0.14), transparent 60%),
+      linear-gradient(180deg,#111111 0%, #171310 100%);
+    padding:150px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 70% 30%, black, transparent 70%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Poppins',sans-serif;
+    font-size:11.5px;font-weight:700;
+    letter-spacing:0.28em;text-transform:uppercase;
+    color:var(--gold-soft);
+    border:1px solid var(--line);
+    padding:9px 16px;
+    margin-bottom:28px;
+  }
+  .hero-eyebrow::before{
+    content:"";width:6px;height:6px;background:var(--red);border-radius:50%;
+    box-shadow:0 0 0 3px rgba(178,34,34,0.25);
+  }
+  .hero h1{
+    font-size:clamp(40px,5.4vw,68px);
+    color:var(--white);
+    line-height:1.04;
+    font-weight:800;
+    margin-bottom:6px;
+  }
+  .hero h1 .last{
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--gold);
+  }
+  .hero .role{
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:clamp(16px,2vw,20px);
+    color:var(--red);
+    margin:18px 0 22px;
+    letter-spacing:0.01em;
+  }
+  .hero .role::after{
+    content:"";display:block;width:56px;height:2px;background:var(--gold);margin-top:14px;
+  }
+  .hero p.lede{
+    color:rgba(255,255,255,0.72);
+    font-size:16px;
+    line-height:1.85;
+    max-width:520px;
+    margin-bottom:38px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:46px;}
+  .btn{
+    font-family:'Poppins',sans-serif;
+    font-size:13.5px;font-weight:700;
+    letter-spacing:0.03em;
+    padding:15px 30px;
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+    color:var(--black);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(212,175,55,0.28);}
+  .btn-ghost{
+    color:var(--white);
+    border-color:rgba(255,255,255,0.28);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);transform:translateY(-2px);}
+
+  .hero-stats{
+    display:flex;gap:36px;
+    padding-top:30px;
+    border-top:1px solid rgba(212,175,55,0.18);
+  }
+  .hero-stats div b{
+    display:block;font-family:'Poppins',sans-serif;
+    font-size:24px;color:var(--gold-soft);font-weight:700;
+  }
+  .hero-stats div span{
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+  }
+
+  .portrait-frame{
+    position:relative;
+    justify-self:center;
+  }
+  .portrait-frame .ring{
+    position:absolute;
+    inset:-18px;
+    border:1px solid var(--line);
+  }
+  .portrait-frame .corner{
+    position:absolute;width:26px;height:26px;
+    border:2px solid var(--gold);
+  }
+  .portrait-frame .corner.tl{top:-28px;left:-28px;border-right:none;border-bottom:none;}
+  .portrait-frame .corner.br{bottom:-28px;right:-28px;border-left:none;border-top:none;}
+  .portrait-photo{
+    width:min(360px,80vw);
+    aspect-ratio:4/5;
+    object-fit:cover;
+    object-position:top center;
+    filter:grayscale(6%) contrast(1.03);
+    box-shadow:var(--shadow);
+    position:relative;
+    z-index:1;
+  }
+  .portrait-seal{
+    position:absolute;
+    bottom:-30px;right:-30px;
+    width:92px;height:92px;
+    background:var(--black);
+    border:2px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    z-index:3;
+    box-shadow:0 12px 26px rgba(0,0,0,0.45);
+  }
+  .portrait-seal img{width:56px;height:56px;}
+  .portrait-tag{
+    position:absolute;
+    top:-22px;left:-22px;
+    background:var(--red);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:9px 14px;
+    z-index:3;
+  }
+
+  /* ================= ABOUT ================= */
+  .about{background:var(--cream);}
+  .about-inner{
+    display:grid;
+    grid-template-columns:0.75fr 1.25fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-photo-wrap{
+    position:relative;
+  }
+  .about-photo{
+    width:100%;
+    aspect-ratio:3/4;
+    object-fit:cover;
+    object-position:top center;
+    box-shadow:var(--shadow);
+  }
+  .about-photo-frame{
+    position:absolute;inset:16px -16px -16px 16px;
+    border:1px solid var(--gold);
+    z-index:-1;
+  }
+  .about-quote{
+    background:var(--black);
+    color:var(--white);
+    padding:22px 24px;
+    margin-top:-46px;
+    margin-left:24px;
+    position:relative;
+    z-index:2;
+    max-width:280px;
+    border-left:3px solid var(--red);
+  }
+  .about-quote p{
+    font-family:'Poppins',sans-serif;
+    font-size:13.5px;
+    font-style:italic;
+    line-height:1.6;
+    color:var(--gold-soft);
+  }
+  .about-text .eyebrow{text-align:left;}
+  .about-text h2{
+    font-size:clamp(28px,3.6vw,38px);
+    color:var(--black);
+    margin-bottom:22px;
+    font-weight:700;
+  }
+  .about-text p{
+    color:#514a3e;
+    line-height:1.9;
+    font-size:15.5px;
+    margin-bottom:18px;
+  }
+  .value-chips{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:26px;
+  }
+  .value-chips span{
+    font-family:'Poppins',sans-serif;
+    font-size:11.5px;font-weight:600;
+    letter-spacing:0.04em;
+    color:var(--red-deep);
+    background:rgba(178,34,34,0.07);
+    border:1px solid rgba(178,34,34,0.18);
+    padding:8px 14px;
+  }
+  .about-langs{
+    margin-top:30px;
+    display:flex;gap:26px;
+    padding-top:26px;
+    border-top:1px solid rgba(178,34,34,0.15);
+  }
+  .about-langs div b{
+    display:block;font-family:'Poppins',sans-serif;font-weight:700;color:var(--black);font-size:14px;
+  }
+  .about-langs div span{font-size:12px;color:#7a7264;}
+
+  /* ================= SERVICES ================= */
+  .services{background:var(--black);position:relative;}
+  .services::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(700px 400px at 90% 10%, rgba(178,34,34,0.14), transparent 60%);
+  }
+  .services .eyebrow{color:var(--red);}
+  .services .section-title, .services .section-sub{color:var(--white);}
+  .services .section-sub{color:rgba(255,255,255,0.6);}
+  .service-grid{
+    position:relative;z-index:1;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:rgba(212,175,55,0.16);
+    border:1px solid rgba(212,175,55,0.16);
+  }
+  .service-card{
+    background:var(--black-soft);
+    padding:38px 26px;
+    transition:background .3s ease;
+  }
+  .service-card:hover{background:#221d16;}
+  .service-card .num{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;color:var(--gold);
+    letter-spacing:0.1em;
+    margin-bottom:22px;
+    display:block;
+  }
+  .service-card h3{
+    color:var(--white);
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .service-card ul{
+    list-style:none;
+  }
+  .service-card li{
+    color:rgba(255,255,255,0.6);
+    font-size:13.5px;
+    line-height:1.9;
+    padding-left:16px;
+    position:relative;
+  }
+  .service-card li::before{
+    content:"";
+    position:absolute;left:0;top:10px;
+    width:5px;height:1px;background:var(--gold);
+  }
+
+  /* ================= TECH STACK ================= */
+  .stack{background:var(--cream);}
+  .stack-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .stack-col h4{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--red-deep);
+    margin-bottom:18px;
+  }
+  .pill-group{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px;}
+  .pill{
+    font-family:'Montserrat',sans-serif;
+    font-size:13px;font-weight:600;
+    color:var(--black);
+    background:var(--white);
+    border:1px solid rgba(17,17,17,0.12);
+    padding:9px 16px;
+    transition:border-color .25s ease, transform .2s ease;
+  }
+  .pill:hover{border-color:var(--gold);transform:translateY(-2px);}
+
+  /* ================= CAREER TIMELINE ================= */
+  .career{background:var(--black);position:relative;overflow:hidden;}
+  .career::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 500px at 10% 90%, rgba(212,175,55,0.10), transparent 60%);
+  }
+  .career .eyebrow{color:var(--red);}
+  .career .section-title{color:var(--white);}
+  .career .section-sub{color:rgba(255,255,255,0.6);}
+  .timeline{
+    position:relative;z-index:1;
+    max-width:760px;margin:0 auto;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;left:27px;top:8px;bottom:8px;
+    width:1px;
+    background:linear-gradient(180deg, var(--gold), rgba(212,175,55,0.1));
+  }
+  .t-item{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:26px;
+    padding-bottom:52px;
+    position:relative;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-num{
+    width:56px;height:56px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:var(--black-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;color:var(--gold-soft);
+    font-size:13px;
+    z-index:2;
+  }
+  .t-item.current .t-num{
+    background:var(--red);
+    border-color:var(--red);
+    color:var(--white);
+    box-shadow:0 0 0 6px rgba(178,34,34,0.18);
+  }
+  .t-body h3{
+    color:var(--white);
+    font-size:19px;font-weight:700;
+    margin-bottom:6px;
+  }
+  .t-body .stage-tag{
+    font-family:'Poppins',sans-serif;
+    font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:8px;display:block;
+  }
+  .t-body p{
+    color:rgba(255,255,255,0.58);
+    font-size:14px;line-height:1.8;
+  }
+
+  /* ================= CREDENTIALS ================= */
+  .credentials{background:var(--cream);}
+  .cred-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .cred-card{
+    background:var(--white);
+    border:1px solid rgba(17,17,17,0.08);
+    border-top:3px solid var(--red);
+    padding:34px 32px;
+  }
+  .cred-card h3{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--red-deep);
+    margin-bottom:20px;
+  }
+  .cred-row{
+    padding:16px 0;
+    border-bottom:1px solid rgba(17,17,17,0.08);
+  }
+  .cred-row:last-child{border-bottom:none;padding-bottom:0;}
+  .cred-row:first-child{padding-top:0;}
+  .cred-row .t{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;font-size:15px;color:var(--black);
+    margin-bottom:4px;
+  }
+  .cred-row .d{font-size:13px;color:#6f6858;}
+  .cred-row a{color:var(--red-deep);font-weight:600;}
+  .cred-row a:hover{color:var(--gold-soft);}
+
+  /* ================= CLIENTS ================= */
+  .clients{background:var(--black);}
+  .clients .eyebrow{color:var(--red);}
+  .clients .section-title{color:var(--white);}
+  .clients .section-sub{color:rgba(255,255,255,0.6);}
+  .client-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+  }
+  .client-tile{
+    border:1px solid rgba(212,175,55,0.2);
+    padding:24px 14px;
+    text-align:center;
+  }
+  .client-tile span{
+    font-family:'Poppins',sans-serif;
+    font-size:12.5px;font-weight:600;
+    color:rgba(255,255,255,0.78);
+    line-height:1.4;
+  }
+
+  /* ================= CONTACT ================= */
+  .contact{
+    background:linear-gradient(135deg, var(--red-deep), var(--red) 55%, #8f1c1c);
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size:56px 56px;
+  }
+  .contact-inner{
+    position:relative;z-index:1;
+    text-align:center;
+  }
+  .contact .eyebrow{color:var(--gold-soft);}
+  .contact h2{
+    color:var(--white);
+    font-size:clamp(30px,4.4vw,46px);
+    font-weight:800;
+    margin-bottom:18px;
+  }
+  .contact p{
+    color:rgba(255,255,255,0.85);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:15.5px;
+    line-height:1.8;
+  }
+  .contact-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:16px;
+    margin-bottom:50px;
+  }
+  .contact-links a{
+    font-family:'Poppins',sans-serif;
+    font-weight:600;font-size:13.5px;
+    color:var(--white);
+    border:1px solid rgba(255,255,255,0.4);
+    padding:14px 24px;
+    display:inline-flex;align-items:center;gap:10px;
+    transition:all .25s ease;
+  }
+  .contact-links a:hover{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--black);
+    transform:translateY(-2px);
+  }
+  .contact-note{
+    font-size:12.5px;
+    color:rgba(255,255,255,0.65);
+  }
+
+  footer{
+    background:var(--black);
+    padding:36px 0;
+    border-top:1px solid rgba(212,175,55,0.15);
+  }
+  .footer-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:16px;
+  }
+  .footer-inner .brand-mark img{width:30px;height:30px;}
+  .footer-inner .name{font-size:13px;}
+  footer .copy{
+    font-size:12px;
+    color:rgba(255,255,255,0.45);
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;text-align:center;}
+    .hero p.lede{margin-left:auto;margin-right:auto;}
+    .hero .role::after{margin-left:auto;margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .portrait-frame{margin-top:20px;}
+    .about-inner{grid-template-columns:1fr;}
+    .about-quote{margin-left:0;max-width:100%;}
+    .stack-inner{grid-template-columns:1fr;gap:30px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .cred-grid{grid-template-columns:1fr;}
+    .client-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:78px;left:0;right:0;
+      background:rgba(17,17,17,0.98);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:28px 32px;
+      gap:22px;
+      transform:translateY(-130%);
+      transition:transform .35s ease;
+      border-bottom:1px solid rgba(212,175,55,0.18);
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-toggle{
+      display:flex;flex-direction:column;gap:5px;
+      background:none;border:none;cursor:pointer;padding:8px;
+    }
+    .nav-toggle span{width:22px;height:2px;background:var(--white);}
+    section{padding:80px 0;}
+    .service-grid{grid-template-columns:1fr;}
+    .client-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 20px;}
+    .hero{padding-top:130px;}
+    .hero-stats{gap:22px;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner wrap">
+    <a href="#top" class="brand-mark">
+      <img src="images/logo.png" alt="JB monogram logo">
+      <span class="name">Jayson Balacuit<span>Executive Virtual Assistant</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#career">Career Path</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Open to Work · Worldwide, Remote</div>
+      <h1>JAYSON<br><span class="last">BALACUIT</span></h1>
+      <div class="role">Executive Virtual Assistant with an IT Background</div>
+      <p class="lede">I help startup founders, business owners, and professional service teams stay organized through executive support, project coordination, and technology-driven administrative solutions — so they can focus on growing what they built.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        <a href="#services" class="btn btn-ghost">View Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>BSIT</b><span>IT Graduate</span></div>
+        <div><b>3</b><span>Languages Spoken</span></div>
+        <div><b>100%</b><span>Remote Ready</span></div>
+      </div>
+    </div>
+    <div class="portrait-frame">
+      <div class="ring"></div>
+      <div class="corner tl"></div>
+      <div class="corner br"></div>
+      <div class="portrait-tag">Organized. Efficient.</div>
+      <img class="portrait-photo" src="images/portrait-hero.jpg" alt="Jayson Balacuit portrait">
+      <div class="portrait-seal"><img src="images/logo.png" alt="JB seal"></div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div class="about-photo-wrap reveal">
+      <div class="about-photo-frame"></div>
+      <img class="about-photo" src="images/portrait-about.jpg" alt="Jayson Balacuit, professional portrait">
+      <div class="about-quote">
+        <p>"Technology meets executive excellence."</p>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="eyebrow">About Me</div>
+      <h2>A detail-oriented IT graduate,<br>built for behind-the-scenes excellence.</h2>
+      <p>I'm a Bachelor of Science in Information Technology graduate from Surigao State College of Technology, with hands-on training in systems support and web development — including building and managing a live WordPress site from the ground up.</p>
+      <p>I combine that technical foundation with strong organizational instincts: confident across the Microsoft Office Suite for document formatting, data entry, and presentation design, comfortable troubleshooting everyday tech issues, and quick to pick up new tools and platforms. I'm looking for an entry-level IT, technical support, or virtual assistant role where I can put that mix to work for a growth-minded team.</p>
+      <div class="value-chips">
+        <span>Integrity</span>
+        <span>Professionalism</span>
+        <span>Continuous Learning</span>
+        <span>Accountability</span>
+        <span>Efficiency</span>
+        <span>Confidentiality</span>
+      </div>
+      <div class="about-langs">
+        <div><b>Bisaya</b><span>Native fluency</span></div>
+        <div><b>Filipino</b><span>Native fluency</span></div>
+        <div><b>English</b><span>Professional fluency</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="eyebrow reveal">What I Offer</div>
+    <h2 class="section-title reveal">Services</h2>
+    <p class="section-sub reveal">Four ways I help keep a business organized, efficient, and running without friction.</p>
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <span class="num">01 · Executive</span>
+        <h3>Executive Support</h3>
+        <ul>
+          <li>Calendar management</li>
+          <li>Inbox management</li>
+          <li>Meeting coordination</li>
+          <li>Travel planning</li>
+          <li>CRM management</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="num">02 · Administrative</span>
+        <h3>Administrative Support</h3>
+        <ul>
+          <li>Data management</li>
+          <li>Document organization</li>
+          <li>Internet research</li>
+          <li>Report preparation</li>
+          <li>MS Office &amp; Google Workspace</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="num">03 · Technical</span>
+        <h3>IT Support</h3>
+        <ul>
+          <li>Technical troubleshooting</li>
+          <li>Software installation</li>
+          <li>System maintenance</li>
+          <li>Cloud storage management</li>
+          <li>Digital file organization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="num">04 · Coordination</span>
+        <h3>Project Coordination</h3>
+        <ul>
+          <li>Task tracking</li>
+          <li>Project scheduling</li>
+          <li>Team communication</li>
+          <li>Progress reporting</li>
+          <li>Workflow organization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="eyebrow reveal">Tools I Work With</div>
+    <h2 class="section-title reveal">Tech Stack</h2>
+    <p class="section-sub reveal">Platforms and tools I use to keep work organized, visible, and moving.</p>
+    <div class="stack-inner reveal">
+      <div class="stack-col">
+        <h4>Productivity &amp; Communication</h4>
+        <div class="pill-group">
+          <span class="pill">Microsoft 365</span>
+          <span class="pill">Google Workspace</span>
+          <span class="pill">Google Drive</span>
+          <span class="pill">Google Calendar</span>
+          <span class="pill">Zoom</span>
+          <span class="pill">Slack</span>
+          <span class="pill">Microsoft Teams</span>
+        </div>
+        <h4>Project Coordination</h4>
+        <div class="pill-group">
+          <span class="pill">Trello</span>
+          <span class="pill">Asana</span>
+          <span class="pill">ClickUp</span>
+          <span class="pill">Notion</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4>Web &amp; Design</h4>
+        <div class="pill-group">
+          <span class="pill">WordPress</span>
+          <span class="pill">Canva</span>
+        </div>
+        <h4>Cloud &amp; File Management</h4>
+        <div class="pill-group">
+          <span class="pill">Dropbox</span>
+          <span class="pill">OneDrive</span>
+          <span class="pill">Google Drive</span>
+        </div>
+        <h4>Brand Personality</h4>
+        <div class="pill-group">
+          <span class="pill">Professional</span>
+          <span class="pill">Reliable</span>
+          <span class="pill">Organized</span>
+          <span class="pill">Tech-savvy</span>
+          <span class="pill">Calm</span>
+          <span class="pill">Efficient</span>
+          <span class="pill">Adaptable</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="career" id="career">
+  <div class="wrap">
+    <div class="eyebrow reveal">Where I'm Headed</div>
+    <h2 class="section-title reveal">Career Path</h2>
+    <p class="section-sub reveal">My IT foundation is the starting point for a career built around organized, technology-driven executive support.</p>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-num">01</div>
+        <div class="t-body">
+          <span class="stage-tag">Foundation</span>
+          <h3>BSIT Graduate</h3>
+          <p>Bachelor of Science in Information Technology, Surigao State College of Technology — the technical grounding behind everything I do.</p>
+        </div>
+      </div>
+      <div class="t-item current">
+        <div class="t-num">02</div>
+        <div class="t-body">
+          <span class="stage-tag">Current focus</span>
+          <h3>Virtual Assistant → Executive Virtual Assistant</h3>
+          <p>Entry point into remote executive and administrative support, applying Microsoft Office proficiency, troubleshooting skills, and a recent WordPress site-building project.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">03</div>
+        <div class="t-body">
+          <span class="stage-tag">Next step</span>
+          <h3>Project Coordinator</h3>
+          <p>Growing into task tracking, scheduling, and cross-team workflow organization for growth-oriented businesses.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-num">04</div>
+        <div class="t-body">
+          <span class="stage-tag">Long-term goal</span>
+          <h3>Operations Manager</h3>
+          <p>Overseeing systems, processes, and teams end-to-end, with the same organized, detail-first approach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="credentials" id="credentials">
+  <div class="wrap">
+    <div class="eyebrow reveal">Background</div>
+    <h2 class="section-title reveal">Education &amp; Certifications</h2>
+    <p class="section-sub reveal">Formal education paired with continuous, self-directed learning.</p>
+    <div class="cred-grid reveal">
+      <div class="cred-card">
+        <h3>Education</h3>
+        <div class="cred-row">
+          <div class="t">Bachelor of Science in Information Technology</div>
+          <div class="d">Surigao State College of Technology (SSCT), Nacisca St., Surigao City · 2019 – 2020</div>
+        </div>
+        <div class="cred-row">
+          <div class="t">Secondary Education</div>
+          <div class="d">New Nazareth National High School (NNNHS), Brgy. Villa Pantinople, Basilisa, Dinagat Islands · 2014 – 2015</div>
+        </div>
+        <div class="cred-row">
+          <div class="t">CARAGA PSITE Congress</div>
+          <div class="d">St. Paul University, Surigao City · March 8, 2019</div>
+        </div>
+        <div class="cred-row">
+          <div class="t">DOLE-GIP Government Internship Program</div>
+          <div class="d">May 15 – August 15, 2020</div>
+        </div>
+      </div>
+      <div class="cred-card">
+        <h3>Certifications</h3>
+        <div class="cred-row">
+          <div class="t">Build a Free Website with WordPress</div>
+          <div class="d">Coursera Project Certificate · Issued January 16, 2026</div>
+          <div class="d"><a href="https://coursera.org/verify/UMWIQSTGVPRO" target="_blank" rel="noopener">Verify credential →</a></div>
+        </div>
+        <div class="cred-row">
+          <div class="t">Core Skills</div>
+          <div class="d">Microsoft Office Suite (Word, Excel, PowerPoint) — document formatting, data entry, presentation design</div>
+        </div>
+        <div class="cred-row">
+          <div class="t">Website &amp; Content Management</div>
+          <div class="d">Basic website building and content management using WordPress</div>
+        </div>
+        <div class="cred-row">
+          <div class="t">Support Fundamentals</div>
+          <div class="d">Troubleshooting and technical support fundamentals</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="wrap">
+    <div class="eyebrow reveal">Who I Help</div>
+    <h2 class="section-title reveal">Target Clients</h2>
+    <p class="section-sub reveal">Built for founders and teams who need reliable, organized support behind the scenes.</p>
+    <div class="client-grid reveal">
+      <div class="client-tile"><span>Startup Founders &amp; CEOs</span></div>
+      <div class="client-tile"><span>Digital Marketing Agencies</span></div>
+      <div class="client-tile"><span>IT Companies</span></div>
+      <div class="client-tile"><span>Business Coaches &amp; Consultants</span></div>
+      <div class="client-tile"><span>E-commerce Businesses</span></div>
+      <div class="client-tile"><span>Real Estate Companies</span></div>
+      <div class="client-tile"><span>Construction Companies</span></div>
+      <div class="client-tile"><span>Healthcare Practices</span></div>
+      <div class="client-tile"><span>Consulting Firms</span></div>
+      <div class="client-tile"><span>Nonprofit Organizations</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div class="eyebrow reveal">Let's Work Together</div>
+    <h2 class="reveal">Let's keep your business organized.</h2>
+    <p class="reveal">Open to entry-level IT, technical support, and virtual assistant roles — remote, worldwide. Reach out and let's talk about how I can help.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:balacuit143@gmail.com">✉ balacuit143@gmail.com</a>
+      <a href="tel:+639393237154">☎ 0939 323 7154</a>
+      <a href="#top">📍 Brgy. Villa Pantinople, Basilisa, Dinagat Islands, PH</a>
+    </div>
+    <p class="contact-note reveal">References available upon request.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#top" class="brand-mark">
+      <img src="images/logo.png" alt="JB monogram logo">
+      <span class="name">Jayson Balacuit</span>
+    </a>
+    <div class="copy">© 2026 Jayson Balacuit. Technology Meets Executive Excellence.</div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.14});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
